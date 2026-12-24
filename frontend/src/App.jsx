@@ -127,7 +127,18 @@ export default function App() {
             <h1 className="menu-title">MANPURA</h1>
             <p className="menu-subtitle">मानपुरा · हमारा गाँव · कुंभराज</p>
             <div className="menu-actions">
-              <button className="menu-primary" onClick={() => setScreen('playing')}>
+              <button
+                className="menu-primary"
+                onClick={() => {
+                  try {
+                    if (typeof audio === 'function') audio();
+                    if ('speechSynthesis' in window) {
+                      window.speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+                    }
+                  } catch (e) {}
+                  setScreen('playing');
+                }}
+              >
                 ▶ START / CONTINUE GAME
               </button>
               <div className="menu-grid">

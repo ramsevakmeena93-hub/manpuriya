@@ -4,7 +4,7 @@
 
   // 1. GTA IV–Style Cinematic Tone Mapping & Sharp Shadows
   R.toneMapping = THREE.ACESFilmicToneMapping;
-  R.toneMappingExposure = 0.58;
+  R.toneMappingExposure = 0.76;
   R.shadowMap.enabled = true;
   R.shadowMap.type = THREE.PCFSoftShadowMap;
 
