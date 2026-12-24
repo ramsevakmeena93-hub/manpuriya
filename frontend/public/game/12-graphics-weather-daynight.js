@@ -4,7 +4,7 @@
 
   // 1. GTA IV–Style Cinematic Tone Mapping & Sharp Shadows
   R.toneMapping = THREE.ACESFilmicToneMapping;
-  R.toneMappingExposure = 0.76;
+  R.toneMappingExposure = 1.0;
   R.shadowMap.enabled = true;
   R.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -16,16 +16,16 @@
       localStorage.setItem('manpura-gfx', q);
       const dpr = window.devicePixelRatio || 1;
       if (q === 'LOW') {
-        R.setPixelRatio(Math.min(dpr, 0.85));
+        R.setPixelRatio(Math.min(dpr, 1.0));
         R.shadowMap.enabled = false;
       } else if (q === 'MEDIUM') {
-        R.setPixelRatio(Math.min(dpr, 1.0));
-        R.shadowMap.enabled = true;
-      } else if (q === 'HIGH') {
         R.setPixelRatio(Math.min(dpr, 1.5));
         R.shadowMap.enabled = true;
-      } else {
+      } else if (q === 'HIGH') {
         R.setPixelRatio(Math.min(dpr, 2.0));
+        R.shadowMap.enabled = true;
+      } else {
+        R.setPixelRatio(dpr);
         R.shadowMap.enabled = true;
       }
       if (typeof toast === 'function') toast(`Graphics Quality: ${q}`);
