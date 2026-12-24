@@ -3,32 +3,41 @@
   let stepTimer = 0;
   let wasInAir = false;
 
+  window.MANPURA_SFX = {
+    volume: Number(localStorage.getItem('manpura-vol') ?? 1.0),
+    setVolume(v) {
+      this.volume = Math.max(0, Math.min(1, Number(v)));
+      localStorage.setItem('manpura-vol', String(this.volume));
+    },
+  };
+
   function speak(text) {
-    if (!('speechSynthesis' in window)) return;
+    if (!('speechSynthesis' in window) || window.MANPURA_SFX.volume <= 0.01) return;
     try {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'hi-IN';
       u.rate = 1.0;
       u.pitch = 1.0;
-      u.volume = 0.85;
+      u.volume = window.MANPURA_SFX.volume;
       window.speechSynthesis.speak(u);
     } catch (e) {}
   }
 
   function playStep(isRun) {
-    if (typeof AC === 'undefined' || !AC) return;
+    if (typeof AC === 'undefined' || !AC || window.MANPURA_SFX.volume <= 0.01) return;
     try {
+      if (AC.state === 'suspended') AC.resume();
       const o = AC.createOscillator();
       const g = AC.createGain();
       o.type = 'triangle';
-      o.frequency.value = isRun ? 110 : 85;
-      g.gain.setValueAtTime(0.04, AC.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + 0.08);
+      o.frequency.value = isRun ? 115 : 88;
+      g.gain.setValueAtTime(0.22 * window.MANPURA_SFX.volume, AC.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + 0.09);
       o.connect(g);
       g.connect(AC.destination);
       o.start();
-      o.stop(AC.currentTime + 0.085);
+      o.stop(AC.currentTime + 0.095);
     } catch (e) {}
   }
 

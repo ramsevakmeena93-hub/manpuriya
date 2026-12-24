@@ -39,6 +39,7 @@ export default function App() {
   const [modal, setModal] = useState(null); // null | settings | missions | pause | garage | character
   const [tipIdx, setTipIdx] = useState(0);
   const [gfx, setGfx] = useState(() => localStorage.getItem('manpura-gfx') || 'HIGH');
+  const [vol, setVol] = useState(() => Number(localStorage.getItem('manpura-vol') ?? 1.0));
   const [installPrompt, setInstallPrompt] = useState(null);
   const [, setMissionTick] = useState(0);
 
@@ -219,6 +220,22 @@ export default function App() {
                       </button>
                     ))}
                   </div>
+                </div>
+                <div className="pro-sec">
+                  <label>🔊 Sound Volume ({Math.round(vol * 100)}%)</label>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                    value={vol}
+                    style={{ width: '100%', accentColor: '#ff9f1c' }}
+                    onChange={(e) => {
+                      const v = Number(e.target.value);
+                      setVol(v);
+                      window.MANPURA_SFX?.setVolume(v);
+                    }}
+                  />
                 </div>
                 <div className="pro-sec">
                   <label>Time of Day</label>
