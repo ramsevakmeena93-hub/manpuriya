@@ -1,0 +1,10 @@
+{
+  "name": "MANPURA 3D Village",
+  "short_name": "MANPURA 3D",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0d1610",
+  "theme_color": "#ff9f1c",
+  "description": "Open-world 3D Indian village, farming, and driving game."
+}
