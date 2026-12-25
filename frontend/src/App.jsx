@@ -22,6 +22,7 @@ const GAME_SCRIPTS = [
   '/game/16-gltf-asset-loader.js',
   '/game/17-voice-and-sfx.js',
   '/game/18-grand-gate.js',
+  '/game/19-city-showroom-and-houses.js',
 ];
 
 const LOADING_TIPS = [
