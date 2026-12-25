@@ -71,25 +71,31 @@ export default function App() {
     window.THREE = { ...THREE, GLTFLoader };
 
     let cancelled = false;
-    (async () => {
-      for (let i = 0; i < GAME_SCRIPTS.length; i++) {
-        if (cancelled) return;
-        const src = GAME_SCRIPTS[i];
-        setLoadLabel(`Loading ${src.replace('/game/', '')}...`);
-        await new Promise((resolve, reject) => {
-          const script = document.createElement('script');
-          script.src = src;
-          script.async = false;
-          script.onload = resolve;
-          script.onerror = () => reject(new Error(`Failed to load ${src}`));
-          document.body.appendChild(script);
-        });
-        setLoadPct(Math.round(((i + 1) / GAME_SCRIPTS.length) * 100));
-      }
+    let loadedCount = 0;
+    Promise.all(
+      GAME_SCRIPTS.map(
+        (src) =>
+          new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = src;
+            script.async = false; // Parallel download, strict in-order execution
+            script.onload = () => {
+              if (cancelled) return;
+              loadedCount += 1;
+              setLoadPct(Math.round((loadedCount / GAME_SCRIPTS.length) * 100));
+              setLoadLabel(`Loading ${src.replace('/game/', '')}...`);
+              resolve();
+            };
+            script.onerror = () => reject(new Error(`Failed to load ${src}`));
+            document.body.appendChild(script);
+          })
+      )
+    ).then(() => {
+      if (cancelled) return;
       setLoadLabel('मानपुरा गाँव तैयार है · World Ready');
       setReady(true);
-      setTimeout(() => setScreen('menu'), 450);
-    })();
+      setTimeout(() => setScreen('menu'), 300);
+    });
 
     return () => {
       cancelled = true;
