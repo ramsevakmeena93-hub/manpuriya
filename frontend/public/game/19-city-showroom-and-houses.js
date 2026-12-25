@@ -67,14 +67,56 @@
   dispBike.add(bFrame);
   showGroup.add(dispBike);
 
-  // Display 3: Tractor + Trolley inside Showroom (right)
+  // Display 3: Detailed Mahindra Tractor + Farming Trolley inside Showroom (right)
   const dispTrac = new THREE.Group();
-  dispTrac.position.set(5.2, 0.2, -1.5);
-  const tBody = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.9, 1.1), new THREE.MeshLambertMaterial({ color: 0xb91c1c }));
-  tBody.position.set(-0.6, 0.7, 0);
-  const trolley = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.75, 1.3), new THREE.MeshLambertMaterial({ color: 0x0284c7 }));
-  trolley.position.set(1.7, 0.65, 0);
-  dispTrac.add(tBody, trolley);
+  dispTrac.position.set(5.0, 0.16, -1.5);
+  const redMat = new THREE.MeshStandardMaterial({ color: 0xc81e1e, metalness: 0.45, roughness: 0.35 });
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 });
+  const tyreMat = new THREE.MeshLambertMaterial({ color: 0x141414 });
+  const rimMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.7 });
+  const blueMat = new THREE.MeshStandardMaterial({ color: 0x0369a1, metalness: 0.35, roughness: 0.45 });
+
+  // Tractor Hood & Chassis
+  const tHood = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.65, 0.8), redMat);
+  tHood.position.set(-1.1, 0.85, 0);
+  const tExhaust = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.85, 8), darkMat);
+  tExhaust.position.set(-1.4, 1.45, 0.25);
+  const tSeat = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 0.5), darkMat);
+  tSeat.position.set(-0.2, 1.05, 0);
+  const tCanopy = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.08, 1.1), redMat);
+  tCanopy.position.set(-0.25, 2.05, 0);
+  dispTrac.add(tHood, tExhaust, tSeat, tCanopy);
+
+  // Tractor Rear Big Wheels & Front Wheels
+  for (const z of [-0.55, 0.55]) {
+    const rw = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.28, 16), tyreMat);
+    rw.rotation.x = Math.PI / 2;
+    rw.position.set(-0.25, 0.55, z);
+    const rRim = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.3, 12), rimMat);
+    rRim.rotation.x = Math.PI / 2;
+    rRim.position.set(-0.25, 0.55, z);
+    const fw = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.2, 14), tyreMat);
+    fw.rotation.x = Math.PI / 2;
+    fw.position.set(-1.65, 0.32, z * 0.85);
+    dispTrac.add(rw, rRim, fw);
+  }
+
+  // Hitched Farming Trolley
+  const hitch = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.08, 0.12), darkMat);
+  hitch.position.set(0.5, 0.45, 0);
+  const trBed = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.15, 1.35), blueMat);
+  trBed.position.set(1.9, 0.55, 0);
+  const trSideL = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.55, 0.08), blueMat);
+  trSideL.position.set(1.9, 0.9, 0.64);
+  const trSideR = trSideL.clone();
+  trSideR.position.z = -0.64;
+  dispTrac.add(hitch, trBed, trSideL, trSideR);
+  for (const z of [-0.68, 0.68]) {
+    const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.22, 14), tyreMat);
+    tw.rotation.x = Math.PI / 2;
+    tw.position.set(1.9, 0.38, z);
+    dispTrac.add(tw);
+  }
   showGroup.add(dispTrac);
 
   // Walk-in purchase prompts inside the showroom
