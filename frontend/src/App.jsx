@@ -21,6 +21,7 @@ const GAME_SCRIPTS = [
   '/game/15-realistic-car-upgrade.js',
   '/game/16-gltf-asset-loader.js',
   '/game/17-voice-and-sfx.js',
+  '/game/18-grand-gate.js',
 ];
 
 const LOADING_TIPS = [
